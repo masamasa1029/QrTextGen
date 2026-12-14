@@ -9,7 +9,13 @@
     android:layout_height="match_parent"
     android:fillViewport="true">
 
+    <!--
+      上下の余白は MainActivity がステータスバー/ナビゲーションバーの
+      高さを足して調整する (targetSdk 35 では画面端まで描画されるため)。
+      ここでの 16dp はその土台になる余白。
+    -->
     <LinearLayout
+        android:id="@+id/content_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"

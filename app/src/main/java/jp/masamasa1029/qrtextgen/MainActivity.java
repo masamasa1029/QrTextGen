@@ -14,6 +14,7 @@ import android.os.Bundle;
 import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -91,6 +92,21 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        // targetSdk 35 ではステータスバー裏まで画面が描画される
+        // (エッジトゥエッジ) ため、そのままだと入力欄が画面上部に
+        // 張り付いてしまう。バーの高さ分だけ上下の余白を足す。
+        View contentLayout = findViewById(R.id.content_layout);
+        contentLayout.setOnApplyWindowInsetsListener((view, windowInsets) -> {
+            int basePaddingPixels =
+                    Math.round(16 * getResources().getDisplayMetrics().density);
+            view.setPadding(
+                    basePaddingPixels,
+                    basePaddingPixels + windowInsets.getSystemWindowInsetTop(),
+                    basePaddingPixels,
+                    basePaddingPixels + windowInsets.getSystemWindowInsetBottom());
+            return windowInsets;
+        });
 
         inputTextEdit = findViewById(R.id.input_text);
         statusTextView = findViewById(R.id.status_text);

@@ -25,8 +25,8 @@
 set -eu
 
 # --- 設定 (app/build.gradle と揃えること) ---
-version_name="1.1.0"
-version_code="2"
+version_name="1.1.1"
+version_code="3"
 min_sdk_version="28"
 target_sdk_version="35"
 zxing_version="3.5.3"
