@@ -49,9 +49,10 @@ APK は **debug 署名**です。Play ストア経由ではないので、サイ
 
 GitHub のリポジトリページで Actions タブ →「Build APK」→
 「Run workflow」から、任意のタイミングでビルドできます
-(push では自動実行しません)。成果物は実行結果ページの Artifacts に
-`QrTextGen_v<バージョン>` として置かれます。ダウンロードすると
-zip になっているので、解凍して APK を取り出してください。
+(push では自動実行しません)。成果物は GitHub Releases の
+`v<バージョン>` に APK が直接添付されます (Actions の Artifacts は
+仕様上かならず zip になるため使っていません)。同じバージョンで
+再実行した場合は、既存リリースの APK が上書きされます。
 
 ### ローカル
 
