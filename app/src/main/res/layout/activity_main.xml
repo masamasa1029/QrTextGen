@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  メイン画面のレイアウト。
+  上から「テキスト入力」「貼り付け/クリアボタン」「状態表示」「QRコード画像」。
+  横画面でも全部見えるよう ScrollView で包む。
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- テキスト入力欄。入力するたびに QR コードが自動で更新される -->
+        <EditText
+            android:id="@+id/input_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top|start"
+            android:hint="@string/input_hint"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            android:maxLines="6" />
+
+        <!-- 貼り付け / クリア のボタン行 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/button_paste"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/button_paste" />
+
+            <Button
+                android:id="@+id/button_clear"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/button_clear" />
+        </LinearLayout>
+
+        <!-- 文字数やエラーを出す行 -->
+        <TextView
+            android:id="@+id/status_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/status_empty" />
+
+        <!--
+          QR コード画像。白背景は読み取りに必要な余白 (クワイエットゾーン)
+          の一部なので、ダークテーマでも白のままにする。
+          adjustViewBounds で正方形の画像に合わせて高さが決まる。
+        -->
+        <ImageView
+            android:id="@+id/qr_image"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:adjustViewBounds="true"
+            android:background="#FFFFFF"
+            android:contentDescription="@string/qr_content_description"
+            android:padding="16dp"
+            android:scaleType="fitCenter" />
+
+    </LinearLayout>
+</ScrollView>

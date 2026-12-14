@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  用語ガイド:
+  - intent-filter: この Activity が、どんな Intent (起動要求) に
+    応答するかを宣言するもの。
+  - ACTION_SEND: 他のアプリの「共有」からテキストを受け取るための要求。
+    これを宣言すると、共有先の一覧にこのアプリが出てくる。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 権限は宣言しない。ネットワーク通信もしない。 -->
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.QrTextGen">
+
+        <!--
+          メイン画面 (唯一の画面)。
+          launchMode="singleTop" は、既に開いているときに共有から
+          呼ばれたら新しい画面を作らず onNewIntent() で受け取る設定。
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <!-- (1) ランチャーから開くための通常のフィルタ -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- (2) 他のアプリの「共有」からテキストを受け取るフィルタ -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

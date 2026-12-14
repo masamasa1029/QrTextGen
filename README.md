@@ -1,0 +1,91 @@
+# QRコード生成 (QrTextGen) v1.0.0
+
+テキストから QR コードを生成するだけの、最小の Android アプリ。
+広告なし、ネットワーク通信なし、権限なし。
+
+- パッケージ名: `jp.masamasa1029.qrtextgen`
+- 言語: Java のみ (Kotlin 不使用)
+- minSdk 28 (Android 9)、targetSdk / compileSdk 35 (Android 15)
+- 依存: ZXing core 3.5.3 のみ (AppCompat 不使用)
+
+## 使い方
+
+1. アプリを開いてテキストを入力すると、その場で QR コードが表示されます
+   (生成ボタンはありません。入力のたびに自動で作り直します)。
+2. 「貼り付け」ボタンでクリップボードのテキストを入れられます。
+   「クリア」で入力を消します。
+3. 他のアプリの「共有」からこのアプリを選ぶと、共有されたテキストの
+   QR コードがそのまま表示されます。
+
+文字コードは UTF-8、誤り訂正レベルは M (約 15% まで復元可能) です。
+入れられるのは UTF-8 で約 2,300 バイトまでで、超えるとエラー表示に
+なります。Android 10 以降ではダークモードに追従します
+(QR コード部分は読み取りのため常に白背景です)。
+
+## インストール手順
+
+APK は **debug 署名**です。Play ストア経由ではないので、サイドロードで
+入れます。
+
+1. `QrTextGen_v1.0.0.apk` を端末にコピーする。
+2. 端末で APK を開いてインストールする。
+   初回は「不明なアプリのインストール」を許可する必要がある。
+
+## 注意事項
+
+- この APK は debug 署名です。正式なリリース署名ではありません。
+  自分用の端末に入れる分には問題ありませんが、Play ストアへの公開や
+  他人への配布には使わないでください。
+- 入力したテキストは保存されません (画面回転時の復元だけ)。
+  履歴機能はありません。
+
+## ビルド方法
+
+通常の環境では Gradle でビルドできます。
+
+```sh
+cd QrTextGen
+./gradlew assembleDebug
+# 成果物: app/build/outputs/apk/debug/app-debug.apk
+```
+
+Java の HTTP クライアントがプロキシ経由で依存を取得できない環境
+(みおの VM など) では、Android SDK のツールだけで作る代替スクリプトが
+あります。ZXing core の jar を curl で取得し、SHA-1 を照合してから
+aapt2 / javac / d8 / zipalign / apksigner で組み立てます。
+
+```sh
+cd QrTextGen
+./build-manual.sh
+# 成果物: QrTextGen_v1.0.0.apk (debug 署名、鍵は ~/.android/debug.keystore)
+```
+
+ビルド環境: OpenJDK 17.0.21.1、Gradle 8.11、
+Android Gradle Plugin 8.7.2、Android SDK (platforms;android-35、
+build-tools;35.0.0)。v1.0.0 の APK は上記の代替スクリプトで作成しました
+(Gradle 経由は VM のプロキシ問題で依存取得に失敗するため)。
+
+## 検証について
+
+- 代替スクリプトでのビルド + `apksigner verify` (v3 署名 OK) +
+  `aapt2 dump badging` / `dump permissions` (権限なし) /
+  `dump xmltree` (共有受け取りの intent-filter) まで確認済み。
+- QR 生成ロジックは JVM 上で往復テスト済み: URL、日本語、改行入り、
+  絵文字、2,000 文字のテキストを生成して読み戻し、一致を確認。
+  2,400 文字は容量超過で正しくエラーになることも確認。
+- **実機での動作確認は未実施**。K40 / Galaxy A25 での実機確認が必要です。
+
+## ソース構成
+
+| ファイル | 役割 |
+| --- | --- |
+| `app/src/main/AndroidManifest.xml` | 唯一の Activity の宣言 (ランチャー + 共有受け取り)。権限は宣言しない |
+| `app/src/main/java/jp/masamasa1029/qrtextgen/MainActivity.java` | 入力監視、QR 生成 (ZXing)、貼り付け/クリア、共有テキストの受け取り |
+| `app/src/main/res/layout/activity_main.xml` | 入力欄・ボタン・状態表示・QR 画像のレイアウト |
+| `app/src/main/res/drawable/ic_launcher_*.xml` | QR コード模様のベクターアイコン (PNG 不使用) |
+| `build-manual.sh` | Gradle を使わない代替ビルドスクリプト |
+
+## ライセンス
+
+ZXing は Apache License 2.0 です。
+https://github.com/zxing/zxing

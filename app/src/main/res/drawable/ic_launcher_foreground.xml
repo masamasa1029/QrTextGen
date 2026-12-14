@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  アイコンの前景。QR コードの模様をベクターで描く (PNG 不使用)。
+  左上・右上・左下の大きな四角が QR コードの位置検出パターン、
+  小さな四角がデータ部分のつもり。表示範囲は中央 30〜78 の正方形。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 位置検出パターン (外側の黒い四角) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M30,30h18v18h-18z M60,30h18v18h-18z M30,60h18v18h-18z" />
+    <!-- 位置検出パターン (白い輪) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M33,33h12v12h-12z M63,33h12v12h-12z M33,63h12v12h-12z" />
+    <!-- 位置検出パターン (中心の黒い四角) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M36,36h6v6h-6z M66,36h6v6h-6z M36,66h6v6h-6z" />
+    <!-- データ部分の小さな四角 -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M48,30h6v6h-6z M48,42h6v6h-6z M30,48h6v6h-6z M42,48h6v6h-6z M54,54h6v6h-6z M66,54h6v6h-6z M72,60h6v6h-6z M54,66h6v6h-6z M66,72h6v6h-6z M48,60h6v6h-6z" />
+</vector>
