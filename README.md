@@ -41,6 +41,16 @@ APK は **debug 署名**です。Play ストア経由ではないので、サイ
 
 ## ビルド方法
 
+### GitHub Actions (手動実行)
+
+GitHub のリポジトリページで Actions タブ →「Build APK」→
+「Run workflow」から、任意のタイミングでビルドできます
+(push では自動実行しません)。成果物は実行結果ページの Artifacts に
+`QrTextGen_v<バージョン>` として置かれます。ダウンロードすると
+zip になっているので、解凍して APK を取り出してください。
+
+### ローカル
+
 通常の環境では Gradle でビルドできます。
 
 ```sh
@@ -84,6 +94,7 @@ build-tools;35.0.0)。v1.0.0 の APK は上記の代替スクリプトで作成�
 | `app/src/main/res/layout/activity_main.xml` | 入力欄・ボタン・状態表示・QR 画像のレイアウト |
 | `app/src/main/res/drawable/ic_launcher_*.xml` | QR コード模様のベクターアイコン (PNG 不使用) |
 | `build-manual.sh` | Gradle を使わない代替ビルドスクリプト |
+| `.github/workflows/build.yml` | GitHub Actions の手動ビルド (workflow_dispatch) |
 
 ## ライセンス
 
