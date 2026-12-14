@@ -1,4 +1,4 @@
-# QRコード生成 (QrTextGen) v1.0.0
+# QRコード生成 (QrTextGen) v1.1.0
 
 テキストから QR コードを生成するだけの、最小の Android アプリ。
 広告なし、ネットワーク通信なし、権限なし。
@@ -16,6 +16,10 @@
    「クリア」で入力を消します。
 3. 他のアプリの「共有」からこのアプリを選ぶと、共有されたテキストの
    QR コードがそのまま表示されます。
+4. 「画像を保存」で QR コードを PNG 画像として保存できます
+   (Android 10 以降は Pictures/QrTextGen フォルダへ、Android 9 では
+   保存先の選択画面が出ます。どちらも権限は不要です)。
+5. 「画像を共有」で QR コードの PNG 画像を他のアプリへ送れます。
 
 文字コードは UTF-8、誤り訂正レベルは M (約 15% まで復元可能) です。
 入れられるのは UTF-8 で約 2,300 バイトまでで、超えるとエラー表示に
@@ -27,7 +31,7 @@
 APK は **debug 署名**です。Play ストア経由ではないので、サイドロードで
 入れます。
 
-1. `QrTextGen_v1.0.0.apk` を端末にコピーする。
+1. `QrTextGen_v1.1.0.apk` を端末にコピーする。
 2. 端末で APK を開いてインストールする。
    初回は「不明なアプリのインストール」を許可する必要がある。
 
@@ -67,12 +71,12 @@ aapt2 / javac / d8 / zipalign / apksigner で組み立てます。
 ```sh
 cd QrTextGen
 ./build-manual.sh
-# 成果物: QrTextGen_v1.0.0.apk (debug 署名、鍵は ~/.android/debug.keystore)
+# 成果物: QrTextGen_v<バージョン>.apk (debug 署名、鍵は ~/.android/debug.keystore)
 ```
 
 ビルド環境: OpenJDK 17.0.21.1、Gradle 8.11、
 Android Gradle Plugin 8.7.2、Android SDK (platforms;android-35、
-build-tools;35.0.0)。v1.0.0 の APK は上記の代替スクリプトで作成しました
+build-tools;35.0.0)。手元配布の APK は上記の代替スクリプトで作成しています
 (Gradle 経由は VM のプロキシ問題で依存取得に失敗するため)。
 
 ## 検証について
@@ -90,7 +94,8 @@ build-tools;35.0.0)。v1.0.0 の APK は上記の代替スクリプトで作成�
 | ファイル | 役割 |
 | --- | --- |
 | `app/src/main/AndroidManifest.xml` | 唯一の Activity の宣言 (ランチャー + 共有受け取り)。権限は宣言しない |
-| `app/src/main/java/jp/masamasa1029/qrtextgen/MainActivity.java` | 入力監視、QR 生成 (ZXing)、貼り付け/クリア、共有テキストの受け取り |
+| `app/src/main/java/jp/masamasa1029/qrtextgen/MainActivity.java` | 入力監視、QR 生成 (ZXing)、貼り付け/クリア、共有テキストの受け取り、画像の保存・共有 |
+| `app/src/main/java/jp/masamasa1029/qrtextgen/QrImageProvider.java` | QR 画像共有専用の ContentProvider (FileProvider の代わり) |
 | `app/src/main/res/layout/activity_main.xml` | 入力欄・ボタン・状態表示・QR 画像のレイアウト |
 | `app/src/main/res/drawable/ic_launcher_*.xml` | QR コード模様のベクターアイコン (PNG 不使用) |
 | `build-manual.sh` | Gradle を使わない代替ビルドスクリプト |

@@ -41,6 +41,17 @@
             </intent-filter>
         </activity>
 
+        <!--
+          QR コード画像の共有専用プロバイダ。
+          exported="false" で外部から勝手には開けず、共有時に
+          FLAG_GRANT_READ_URI_PERMISSION で渡した相手だけが読める。
+        -->
+        <provider
+            android:name=".QrImageProvider"
+            android:authorities="jp.masamasa1029.qrtextgen.qrimageprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
     </application>
 
 </manifest>
