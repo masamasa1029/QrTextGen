@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  クイック設定タイル用のアイコン。タイルのアイコンは単色で表示される
+  ため、QR コードの模様と右下のプラス記号を白一色のベクターで描く。
+  プラス記号は「生成」側であることの目印で、読み取り側のタイル
+  (読み取り枠の四隅) と見分けられるようにしている。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="#FFFFFF">
+
+    <!-- QR コードの位置検出パターンと模様 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M3,3h7v7H3z M14,3h7v7h-7z M3,14h7v7H3z M5,5v3h3V5z M16,5v3h3V5z M5,16v3h3v-3z"
+        android:fillType="evenOdd" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M14,14h3v3h-3z" />
+
+    <!-- 右下のプラス記号 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M19,16h2v3h3v2h-3v3h-2v-3h-3v-2h3z" />
+</vector>
